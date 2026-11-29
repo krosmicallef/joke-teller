@@ -4,7 +4,9 @@ import com.christophermicallef.joketeller.security.AdminJwtInterceptor;
 import com.christophermicallef.joketeller.security.JwtTokenService;
 import com.christophermicallef.joketeller.services.entity.AdminUser;
 import com.christophermicallef.joketeller.services.entity.Subscriber;
+import com.christophermicallef.joketeller.services.entity.JokeHistory;
 import com.christophermicallef.joketeller.services.service.AdminUserService;
+import com.christophermicallef.joketeller.services.service.JokeTellerService;
 import com.christophermicallef.joketeller.services.service.SubscriberService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -26,11 +28,14 @@ public class AdminController {
     private final AdminUserService users;
     private final JwtTokenService tokens;
     private final SubscriberService subscribers;
+    private final JokeTellerService jokes;
 
-    public AdminController(AdminUserService users, JwtTokenService tokens, SubscriberService subscribers) {
+    public AdminController(AdminUserService users, JwtTokenService tokens, SubscriberService subscribers,
+                           JokeTellerService jokes) {
         this.users = users;
         this.tokens = tokens;
         this.subscribers = subscribers;
+        this.jokes = jokes;
     }
 
     @PostMapping("/auth/login")
@@ -91,6 +96,21 @@ public class AdminController {
         return subscribers.findSubscribers(pageable).map(SubscriptionSummary::from);
     }
 
+    @GetMapping("/jokes")
+    public Page<JokeSummary> listJokes(Pageable pageable) {
+        return jokes.findJokes(pageable).map(JokeSummary::from);
+    }
+
+    @DeleteMapping("/jokes/{id}")
+    public ResponseEntity<?> deleteJoke(@PathVariable int id) {
+        try {
+            jokes.deleteJoke(id);
+            return ResponseEntity.noContent().build();
+        } catch (NoSuchElementException ex) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", ex.getMessage()));
+        }
+    }
+
     @PostMapping("/subscriptions")
     public ResponseEntity<?> createSubscription(@Valid @RequestBody SubscribeRequest request) {
         try {
@@ -143,6 +163,12 @@ public class AdminController {
     public record SubscriptionSummary(Integer id, String email, boolean verified) {
         static SubscriptionSummary from(Subscriber subscriber) {
             return new SubscriptionSummary(subscriber.getId(), subscriber.getEmail(), subscriber.isVerified());
+        }
+    }
+
+    public record JokeSummary(Integer id, LocalDateTime created, String joke) {
+        static JokeSummary from(JokeHistory joke) {
+            return new JokeSummary(joke.getId(), joke.getCreated(), joke.getJoke());
         }
     }
 }

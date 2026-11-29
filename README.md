@@ -109,6 +109,14 @@ curl -i -X DELETE http://localhost:8080/api/admin/users/2 \
 curl -i 'http://localhost:8080/api/admin/subscriptions?page=0&size=20' \
   -H "Authorization: Bearer $TOKEN"
 
+# List saved jokes (paged; optional Spring pageable parameters: page, size, sort)
+curl -i 'http://localhost:8080/api/admin/jokes?page=0&size=20&sort=created,desc' \
+  -H "Authorization: Bearer $TOKEN"
+
+# Delete a joke by its numeric ID (editing jokes is not supported)
+curl -i -X DELETE http://localhost:8080/api/admin/jokes/1 \
+  -H "Authorization: Bearer $TOKEN"
+
 # Create a subscription directly as an admin
 curl -i -X POST http://localhost:8080/api/admin/subscriptions \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
