@@ -1,6 +1,6 @@
 package com.christophermicallef.joketeller.services.service;
 
-import com.christophermicallef.joketeller.services.agent.RiddleTellerAgent;
+import com.christophermicallef.joketeller.services.agent.OpenAIRiddleTellerAgent;
 import com.openai.errors.OpenAIException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,10 +12,10 @@ public class RiddleTellerService {
 
     private static final Logger log = LoggerFactory.getLogger(RiddleTellerService.class);
 
-    private final RiddleTellerAgent riddleTellerAgent;
+    private final OpenAIRiddleTellerAgent riddleTellerAgent;
 
     @Autowired
-    public RiddleTellerService(RiddleTellerAgent riddleTellerAgent) {
+    public RiddleTellerService(OpenAIRiddleTellerAgent riddleTellerAgent) {
         this.riddleTellerAgent = riddleTellerAgent;
     }
 

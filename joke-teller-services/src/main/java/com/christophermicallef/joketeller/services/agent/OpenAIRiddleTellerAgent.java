@@ -12,9 +12,9 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class RiddleTellerAgent {
+public class OpenAIRiddleTellerAgent {
 
-    private static final Logger log = LoggerFactory.getLogger(RiddleTellerAgent.class);
+    private static final Logger log = LoggerFactory.getLogger(OpenAIRiddleTellerAgent.class);
 
     private static final String SYSTEM_PROMPT = """
             You are Brad, a guy with a great sense of humour and obsessed with this riddles and conundrums.
@@ -28,7 +28,7 @@ public class RiddleTellerAgent {
     private final OpenAIClient client;
 
     @Autowired
-    public RiddleTellerAgent(OpenAIClient client) {
+    public OpenAIRiddleTellerAgent(OpenAIClient client) {
         this.client = client;
     }
 

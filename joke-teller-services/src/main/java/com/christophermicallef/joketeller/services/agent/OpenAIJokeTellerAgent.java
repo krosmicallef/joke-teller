@@ -13,9 +13,9 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class JokeTellerAgent {
+public class OpenAIJokeTellerAgent {
 
-    private static final Logger log = LoggerFactory.getLogger(JokeTellerAgent.class);
+    private static final Logger log = LoggerFactory.getLogger(OpenAIJokeTellerAgent.class);
 
     private static final String SYSTEM_PROMPT = """
             You are Jack, an upbeat stand-up comedian agent.
@@ -30,7 +30,7 @@ public class JokeTellerAgent {
     private final OpenAIClient client;
 
     @Autowired
-    public JokeTellerAgent(OpenAIClient client) {
+    public OpenAIJokeTellerAgent(OpenAIClient client) {
         this.client = client;
     }
 

@@ -8,7 +8,7 @@ import java.util.concurrent.ThreadLocalRandom;
 /**
  * A "tool" the agent can call when the user asks for a joke but doesn't say
  * what kind. The model decides on its own whether and when to invoke this -
- * that decision-making is what makes JokeTellerAgent an agent rather than a
+ * that decision-making is what makes OpenAIJokeTellerAgent an agent rather than a
  * plain prompt-in/text-out wrapper.
  *
  * The SDK derives the function name from the class name ("SuggestCategory")
