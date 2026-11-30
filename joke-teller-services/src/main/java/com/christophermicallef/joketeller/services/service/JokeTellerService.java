@@ -1,12 +1,13 @@
 package com.christophermicallef.joketeller.services.service;
 
-import com.christophermicallef.joketeller.services.agent.OpenAIJokeTellerAgent;
+import com.christophermicallef.joketeller.services.agent.JokeTellerAgent;
 import com.christophermicallef.joketeller.services.entity.JokeHistory;
 import com.christophermicallef.joketeller.services.repository.JokeHistoryRepository;
 import com.openai.errors.OpenAIException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -18,11 +19,12 @@ public class JokeTellerService {
 
     private static final Logger log = LoggerFactory.getLogger(JokeTellerService.class);
 
-    private final OpenAIJokeTellerAgent jokeTellerAgent;
+    private final JokeTellerAgent jokeTellerAgent;
     private final JokeHistoryRepository jokeHistoryRepository;
 
     @Autowired
-    public JokeTellerService(OpenAIJokeTellerAgent jokeTellerAgent, JokeHistoryRepository repository) {
+    public JokeTellerService(@Qualifier("openAIJokeTellerAgent") JokeTellerAgent jokeTellerAgent,
+                             JokeHistoryRepository repository) {
         this.jokeTellerAgent = jokeTellerAgent;
         this.jokeHistoryRepository = repository;
     }

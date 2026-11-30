@@ -29,7 +29,10 @@ spring:
         format_sql: true
 
 openai:
-  api-key: ADD_KEY
+  api-key: ${OPENAI_API_KEY:}
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
 
 sender:
   kafka:

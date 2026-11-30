@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class OpenAIJokeTellerAgent {
+public class OpenAIJokeTellerAgent implements JokeTellerAgent {
 
     private static final Logger log = LoggerFactory.getLogger(OpenAIJokeTellerAgent.class);
 
@@ -34,6 +34,7 @@ public class OpenAIJokeTellerAgent {
         this.client = client;
     }
 
+    @Override
     public String tellJoke(String userMessage) {
         log.info("Called [tellJoke: {}]", userMessage);
         ChatCompletionCreateParams.Builder paramsBuilder = ChatCompletionCreateParams.builder()
