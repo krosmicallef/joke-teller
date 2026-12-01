@@ -1,4 +1,6 @@
 spring:
+  flyway:
+    enabled: false
   datasource:
     url: jdbc:h2:mem:testdb;MODE=MySQL;DB_CLOSE_DELAY=-1
     driver-class-name: org.h2.Driver
@@ -19,3 +21,6 @@ openai:
 
 gemini:
   api-key: test-key
+
+joke-teller:
+  agent: CHATGPT

@@ -1,6 +1,7 @@
 package com.christophermicallef.joketeller.services.agent;
 
 import com.christophermicallef.joketeller.services.tool.SuggestCategory;
+import com.christophermicallef.joketeller.services.entity.JokeAgentSource;
 import com.openai.client.OpenAIClient;
 import com.openai.core.JsonValue;
 import com.openai.models.ChatModel;
@@ -32,6 +33,11 @@ public class OpenAIJokeTellerAgent implements JokeTellerAgent {
     @Autowired
     public OpenAIJokeTellerAgent(OpenAIClient client) {
         this.client = client;
+    }
+
+    @Override
+    public JokeAgentSource source() {
+        return JokeAgentSource.CHATGPT;
     }
 
     @Override

@@ -21,12 +21,21 @@ public class JokeHistory {
     @Column(nullable = false)
     private String joke;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private JokeAgentSource source;
+
     public JokeHistory() {
     }
 
     public JokeHistory(String joke) {
+        this(joke, JokeAgentSource.CHATGPT);
+    }
+
+    public JokeHistory(String joke, JokeAgentSource source) {
         this.created = LocalDateTime.now();
         this.joke = joke;
+        this.source = source;
     }
 
     public Integer getId() {
@@ -47,5 +56,13 @@ public class JokeHistory {
 
     public void setJoke(String joke) {
         this.joke = joke;
+    }
+
+    public JokeAgentSource getSource() {
+        return source;
+    }
+
+    public void setSource(JokeAgentSource source) {
+        this.source = source;
     }
 }

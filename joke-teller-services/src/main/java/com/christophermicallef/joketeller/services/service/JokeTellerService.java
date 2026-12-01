@@ -1,18 +1,19 @@
 package com.christophermicallef.joketeller.services.service;
 
 import com.christophermicallef.joketeller.services.agent.JokeTellerAgent;
+import com.christophermicallef.joketeller.services.entity.JokeAgentSource;
 import com.christophermicallef.joketeller.services.entity.JokeHistory;
 import com.christophermicallef.joketeller.services.repository.JokeHistoryRepository;
-import com.openai.errors.OpenAIException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.util.Optional;
+import java.util.List;
 
 @Service
 public class JokeTellerService {
@@ -23,9 +24,13 @@ public class JokeTellerService {
     private final JokeHistoryRepository jokeHistoryRepository;
 
     @Autowired
-    public JokeTellerService(@Qualifier("openAIJokeTellerAgent") JokeTellerAgent jokeTellerAgent,
-                             JokeHistoryRepository repository) {
-        this.jokeTellerAgent = jokeTellerAgent;
+    public JokeTellerService(List<JokeTellerAgent> jokeTellerAgents,
+                             JokeHistoryRepository repository,
+                             @Value("${joke-teller.agent:CHATGPT}") JokeAgentSource selectedSource) {
+        this.jokeTellerAgent = jokeTellerAgents.stream()
+                .filter(agent -> agent.source() == selectedSource)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("No joke teller agent configured for " + selectedSource));
         this.jokeHistoryRepository = repository;
     }
 
@@ -35,7 +40,7 @@ public class JokeTellerService {
             result = jokeTellerAgent.tellJoke(userMessage);
             saveToRepo(result);
         }
-        catch (OpenAIException ex) {
+        catch (RuntimeException ex) {
             log.warn("Failed to generate joke, falling back", ex);
             result = fallbackJoke();
         }
@@ -44,7 +49,7 @@ public class JokeTellerService {
 
     private void saveToRepo(String returnedJoke) {
         try {
-            JokeHistory jokeHistory = new JokeHistory(returnedJoke);
+            JokeHistory jokeHistory = new JokeHistory(returnedJoke, jokeTellerAgent.source());
             jokeHistoryRepository.save(jokeHistory);
         }
         catch (Throwable throwable) {

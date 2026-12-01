@@ -1,5 +1,6 @@
 package com.christophermicallef.joketeller.services.agent;
 
+import com.christophermicallef.joketeller.services.entity.JokeAgentSource;
 import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
 import org.slf4j.Logger;
@@ -22,6 +23,11 @@ public class GeminiJokeTellerAgent implements JokeTellerAgent {
 
     public GeminiJokeTellerAgent(Client geminiClient) {
         this.client = geminiClient;
+    }
+
+    @Override
+    public JokeAgentSource source() {
+        return JokeAgentSource.GEMINI;
     }
 
     @Override

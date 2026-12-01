@@ -37,3 +37,6 @@ admin:
   bootstrap:
     username: ${ADMIN_BOOTSTRAP_USERNAME:admin}
     password: ${ADMIN_BOOTSTRAP_PASSWORD:password123}
+
+joke-teller:
+  agent: ${JOKE_TELLER_AGENT:CHATGPT}

@@ -45,3 +45,6 @@ sender:
 logging:
   level:
     com.christophermicallef: DEBUG
+
+joke-teller:
+  agent: ${JOKE_TELLER_AGENT:CHATGPT}
