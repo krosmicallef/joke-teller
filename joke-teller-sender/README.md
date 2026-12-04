@@ -18,7 +18,7 @@ This module produces messages only; a downstream consumer is responsible for del
 
 ## Run
 
-Configure a reachable MySQL database, `OPENAI_API_KEY`, and Kafka broker, then run from the repository root:
+Configure a reachable MySQL database, Kafka broker, and the API key for the selected provider (`OPENAI_API_KEY` for `CHATGPT` or `GEMINI_API_KEY` for `GEMINI`), then run from the repository root:
 
 ```bash
 mvn -pl joke-teller-sender -am package
@@ -31,4 +31,5 @@ Relevant settings:
 - `JOKE_TOPIC`: destination topic (default `joke-sender-topic`).
 - `SENDER_SCHEDULE_CRON`: Spring cron schedule (default `0 * * * * *`, every minute).
 - `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`: shared database connection.
-- `OPENAI_API_KEY`: used by shared services when generation is needed; sender reads saved jokes.
+- `JOKE_TELLER_AGENT`: provider setting shared with the services module (`CHATGPT` by default; `CHATGPT` or `GEMINI`). The sender reads saved jokes and does not generate them during its scheduled publishing flow.
+- `OPENAI_API_KEY` / `GEMINI_API_KEY`: credentials for the selected provider when generation is needed by shared services.

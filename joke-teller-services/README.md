@@ -10,4 +10,4 @@ Build it from the repository root (Maven also builds required modules):
 mvn -pl joke-teller-services -am package
 ```
 
-Configuration is supplied by the consuming application. Joke and riddle generation uses `OPENAI_API_KEY`; persistence uses the consumer's `spring.datasource.*` configuration. See the [root README](../README.md) for the architecture and API routes.
+Configuration is supplied by the consuming application. `JOKE_TELLER_AGENT` selects the generation provider (`CHATGPT` by default, or `GEMINI`); configure the matching `OPENAI_API_KEY` or `GEMINI_API_KEY`. Generated joke history stores the provider source. Persistence uses the consumer's `spring.datasource.*` configuration. See the [root README](../README.md) for the architecture and API routes.

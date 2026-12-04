@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@CrossOrigin(origins = "*")
 @RequestMapping("/api")
 public class JokeTellerController {
 
@@ -41,7 +40,6 @@ public class JokeTellerController {
         return "OK";
     }
 
-    @CrossOrigin(origins = "http://localhost:5173")
     @PostMapping({"/subscribers", "/subscriptions"})
     public ResponseEntity<Map<String, String>> subscribe(@Valid @RequestBody SubscribeRequest request) {
         if (!subscriberService.subscribe(request.email())) {

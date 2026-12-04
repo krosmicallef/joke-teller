@@ -8,18 +8,18 @@ A Java 25 / Spring Boot multi-module application for generating jokes and riddle
 flowchart LR
     Client[HTTP client / cURL] -->|REST| App[joke-teller-app<br/>Spring MVC API]
     App --> Services[joke-teller-services<br/>Agents and business services]
-    Services -->|generate joke / riddle| OpenAI[OpenAI API]
+    Services -->|generate joke / riddle| Provider[Selected provider<br/>OpenAI or Gemini]
     Services -->|read / write history and subscribers| DB[(MySQL)]
     Sender[joke-teller-sender<br/>scheduled task] -->|load a random saved joke and verified subscribers| Services
     Sender -->|one JSON JokeMessage per subscriber<br/>key = subscriber email| Kafka[(Kafka topic<br/>JOKE_TOPIC, default joke-sender-topic)]
     Kafka --> Consumer[Downstream notification consumer<br/>not included in this repository]
 ```
 
-The HTTP application handles interactive requests. The separate sender process runs on a schedule (every minute by default; configure `SENDER_SCHEDULE_CRON`) and selects one random joke from history, pages through subscribers, then publishes `{ "emailAddress": "...", "text": "..." }` messages to Kafka. The current sender iterates all subscriber records regardless of verification status. This repository publishes messages but does not include a Kafka consumer or email delivery service. Subscriber verification codes are logged by the mock email sender.
+The HTTP application handles interactive requests. Joke generation uses the provider selected at startup with `JOKE_TELLER_AGENT` (`CHATGPT` or `GEMINI`, default `CHATGPT`). The selected provider is used for both jokes and riddles, and generated jokes are saved with their provider source. Existing joke history is migrated with source `CHATGPT`. The separate sender process runs on a schedule (every minute by default; configure `SENDER_SCHEDULE_CRON`) and selects one random joke from history, pages through subscribers, then publishes `{ "emailAddress": "...", "text": "..." }` messages to Kafka. The current sender iterates all subscriber records regardless of verification status. This repository publishes messages but does not include a Kafka consumer or email delivery service. Subscriber verification codes are logged by the mock email sender.
 
 ## Run locally
 
-Set `OPENAI_API_KEY`, configure MySQL and `ADMIN_JWT_SECRET` (at least 32 characters), then run:
+Set the API key for the selected provider (`OPENAI_API_KEY` for `CHATGPT` or `GEMINI_API_KEY` for `GEMINI`), configure MySQL and `ADMIN_JWT_SECRET` (at least 32 characters), then run:
 
 ```bash
 mvn clean install
@@ -33,6 +33,8 @@ docker compose up --build
 ```
 
 The API listens on `http://localhost:8080`. The sender is a separate executable module and requires a reachable Kafka broker and database; see [joke-teller-sender/README.md](joke-teller-sender/README.md).
+
+Interactive API documentation is available in Swagger UI at [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html). The generated OpenAPI specification is available at [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs).
 
 ## API examples
 
@@ -144,4 +146,4 @@ curl -i -X POST http://localhost:8080/api/admin/auth/logout \
 
 ## Configuration
 
-The app and sender use MySQL settings under `spring.datasource.*` and an OpenAI API key supplied as `OPENAI_API_KEY` (`openai.api-key`). Admin token settings are `ADMIN_JWT_SECRET` and `ADMIN_JWT_LIFETIME_SECONDS`; initial account settings are `ADMIN_BOOTSTRAP_USERNAME` and `ADMIN_BOOTSTRAP_PASSWORD`. Sender settings include `KAFKA_BOOTSTRAP_SERVERS` (default `localhost:9092`), `JOKE_TOPIC` (default `joke-sender-topic`), and `SENDER_SCHEDULE_CRON` (Spring cron expression, default `0 * * * * *`).
+The app and sender use MySQL settings under `spring.datasource.*`. Provider settings are `JOKE_TELLER_AGENT` (`CHATGPT` by default; supported values are `CHATGPT` and `GEMINI`), `OPENAI_API_KEY`, and `GEMINI_API_KEY`. Supply the key for the selected provider. The provider selection is an application startup setting, not an admin API action. Admin token settings are `ADMIN_JWT_SECRET` and `ADMIN_JWT_LIFETIME_SECONDS`; initial account settings are `ADMIN_BOOTSTRAP_USERNAME` and `ADMIN_BOOTSTRAP_PASSWORD`. Sender settings include `KAFKA_BOOTSTRAP_SERVERS` (default `localhost:9092`), `JOKE_TOPIC` (default `joke-sender-topic`), and `SENDER_SCHEDULE_CRON` (Spring cron expression, default `0 * * * * *`).

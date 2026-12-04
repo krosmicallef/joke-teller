@@ -15,7 +15,7 @@ spring:
     hibernate:
       ddl-auto: validate
       dialect: org.hibernate.dialect.MySQLDialect
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
@@ -28,15 +28,19 @@ gemini:
 
 logging:
   level:
-    com.christophermicallef: DEBUG
+    com.christophermicallef: INFO
 
 admin:
   jwt:
-    secret: ${ADMIN_JWT_SECRET:vN8qL2xR5mT9pK3wY7cF1aH6dS4jB0zG}
+    secret: ${ADMIN_JWT_SECRET:cf159c4c81e28f7e1601678e51d58f21}
     lifetime-seconds: ${ADMIN_JWT_LIFETIME_SECONDS:1800}
   bootstrap:
-    username: ${ADMIN_BOOTSTRAP_USERNAME:admin}
-    password: ${ADMIN_BOOTSTRAP_PASSWORD:password123}
+    username: ${ADMIN_BOOTSTRAP_USERNAME:}
+    password: ${ADMIN_BOOTSTRAP_PASSWORD:}
+
+app:
+  security:
+    allowed-origin: ${APP_ALLOWED_ORIGIN:http://localhost:5173}
 
 joke-teller:
   agent: ${JOKE_TELLER_AGENT:CHATGPT}

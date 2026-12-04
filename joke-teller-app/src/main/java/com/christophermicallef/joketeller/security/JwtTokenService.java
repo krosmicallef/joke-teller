@@ -23,6 +23,7 @@ public class JwtTokenService {
                            @Value("${admin.jwt.lifetime-seconds:1800}") long lifetimeSeconds) {
         this.secret = secret.getBytes(StandardCharsets.UTF_8);
         this.lifetimeSeconds = lifetimeSeconds;
+        requireSecret();
     }
 
     public String createToken(AdminUser user) {
@@ -41,6 +42,7 @@ public class JwtTokenService {
 
     public Optional<TokenClaims> getClaims(String token) {
         try {
+            if (token == null || token.length() > 4096) return Optional.empty();
             requireSecret();
             String[] parts = token.split("\\.", -1);
             if (parts.length != 3 || !HEADER.equals(parts[0])) return Optional.empty();

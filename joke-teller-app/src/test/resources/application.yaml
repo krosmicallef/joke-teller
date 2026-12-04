@@ -24,3 +24,7 @@ gemini:
 
 joke-teller:
   agent: CHATGPT
+
+admin:
+  jwt:
+    secret: test-only-signing-secret-that-is-at-least-32-bytes-long

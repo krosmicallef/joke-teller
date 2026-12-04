@@ -1,6 +1,6 @@
 package com.christophermicallef.joketeller.controller;
 
-import com.christophermicallef.joketeller.security.AdminJwtInterceptor;
+import com.christophermicallef.joketeller.security.AdminJwtAuthenticationFilter;
 import com.christophermicallef.joketeller.security.JwtTokenService;
 import com.christophermicallef.joketeller.services.entity.AdminUser;
 import com.christophermicallef.joketeller.services.entity.Subscriber;
@@ -11,7 +11,6 @@ import com.christophermicallef.joketeller.services.service.SubscriberService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
@@ -22,7 +21,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/api/admin")
 public class AdminController {
     private final AdminUserService users;
@@ -51,7 +49,7 @@ public class AdminController {
 
     @PostMapping("/auth/logout")
     public ResponseEntity<?> logout(HttpServletRequest request) {
-        users.invalidateTokens((Long) request.getAttribute(AdminJwtInterceptor.AUTHENTICATED_USER_ID));
+        users.invalidateTokens((Long) request.getAttribute(AdminJwtAuthenticationFilter.AUTHENTICATED_USER_ID));
         return ResponseEntity.ok(Map.of("message", "Logged out; the access token is no longer valid"));
     }
 
@@ -151,7 +149,7 @@ public class AdminController {
 
     @GetMapping("/me")
     public Map<String, String> currentUser(HttpServletRequest request) {
-        return Map.of("username", (String) request.getAttribute(AdminJwtInterceptor.AUTHENTICATED_USERNAME));
+        return Map.of("username", (String) request.getAttribute(AdminJwtAuthenticationFilter.AUTHENTICATED_USERNAME));
     }
 
     public record AdminUserSummary(Long id, String username, LocalDateTime createdAt, LocalDateTime updatedAt) {

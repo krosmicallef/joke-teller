@@ -2,7 +2,7 @@
 
 Spring MVC application exposing the Joke Teller HTTP API on port `8080` by default. It depends on `joke-teller-services` for joke/riddle generation, persistence, subscriber management, and admin account operations.
 
-Start from the repository root after configuring MySQL, `OPENAI_API_KEY`, and an `ADMIN_JWT_SECRET` of at least 32 characters:
+Start from the repository root after configuring MySQL, the API key for the selected provider, and an `ADMIN_JWT_SECRET` of at least 32 characters. `CHATGPT` uses `OPENAI_API_KEY`; `GEMINI` uses `GEMINI_API_KEY`:
 
 ```bash
 mvn -pl joke-teller-app -am package
@@ -95,7 +95,9 @@ curl -i http://localhost:8080/api/admin/me -H "Authorization: Bearer $TOKEN"
 
 ## Configuration
 
-- `OPENAI_API_KEY`: OpenAI API key.
+- `JOKE_TELLER_AGENT`: provider used for joke and riddle generation (`CHATGPT` by default; supported values are `CHATGPT` and `GEMINI`). Set it before starting the application; there is no admin API for changing it at runtime.
+- `OPENAI_API_KEY`: OpenAI API key when `JOKE_TELLER_AGENT=CHATGPT`.
+- `GEMINI_API_KEY`: Google Gemini API key when `JOKE_TELLER_AGENT=GEMINI`.
 - `ADMIN_JWT_SECRET`: signing secret of at least 32 characters.
 - `ADMIN_JWT_LIFETIME_SECONDS`: token lifetime (default `1800`).
 - `ADMIN_BOOTSTRAP_USERNAME` / `ADMIN_BOOTSTRAP_PASSWORD`: insert-only initial administrator credentials.
