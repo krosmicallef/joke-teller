@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Duration;
+
 @Configuration
 public class OpenAIConfig {
 
@@ -14,14 +16,21 @@ public class OpenAIConfig {
     @Value("${openai.api-key:#{null}}")
     private String configuredApiKey;
 
+    @Value("${ai.request-timeout:3s}")
+    private Duration requestTimeout;
+
     @Bean
     public OpenAIClient openAIClient() {
         if (configuredApiKey != null && !configuredApiKey.isBlank()) {
             return OpenAIOkHttpClient.builder()
                     .apiKey(configuredApiKey)
+                    .timeout(requestTimeout)
                     .build();
         }
         // Falls back to OPENAI_API_KEY / OPENAI_ORG_ID / OPENAI_PROJECT_ID env vars
-        return OpenAIOkHttpClient.fromEnv();
+        return OpenAIOkHttpClient.builder()
+                .fromEnv()
+                .timeout(requestTimeout)
+                .build();
     }
 }

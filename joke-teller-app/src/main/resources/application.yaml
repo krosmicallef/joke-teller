@@ -26,6 +26,9 @@ openai:
 gemini:
   api-key: ${GEMINI_API_KEY:}
 
+ai:
+  request-timeout: ${AI_REQUEST_TIMEOUT:3s}
+
 logging:
   level:
     com.christophermicallef: INFO
@@ -43,4 +46,4 @@ app:
     allowed-origin: ${APP_ALLOWED_ORIGIN:http://localhost:5173}
 
 joke-teller:
-  agent: ${JOKE_TELLER_AGENT:CHATGPT}
+  agent: ${JOKE_TELLER_AGENT:GEMINI}

@@ -98,6 +98,7 @@ curl -i http://localhost:8080/api/admin/me -H "Authorization: Bearer $TOKEN"
 - `JOKE_TELLER_AGENT`: provider used for joke and riddle generation (`CHATGPT` by default; supported values are `CHATGPT` and `GEMINI`). Set it before starting the application; there is no admin API for changing it at runtime.
 - `OPENAI_API_KEY`: OpenAI API key when `JOKE_TELLER_AGENT=CHATGPT`.
 - `GEMINI_API_KEY`: Google Gemini API key when `JOKE_TELLER_AGENT=GEMINI`.
+- `AI_REQUEST_TIMEOUT`: maximum duration for an individual Gemini or OpenAI API request (default `3s`). The value is a Spring duration, for example `5s` or `1500ms`.
 - `ADMIN_JWT_SECRET`: signing secret of at least 32 characters.
 - `ADMIN_JWT_LIFETIME_SECONDS`: token lifetime (default `1800`).
 - `ADMIN_BOOTSTRAP_USERNAME` / `ADMIN_BOOTSTRAP_PASSWORD`: insert-only initial administrator credentials.
