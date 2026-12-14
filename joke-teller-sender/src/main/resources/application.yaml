@@ -29,10 +29,10 @@ spring:
         format_sql: true
 
 openai:
-  api-key: ${OPENAI_API_KEY:}
+  api-key: ${OPENAI_API_KEY:DUMMY_KEY}
 
 gemini:
-  api-key: ${GEMINI_API_KEY:}
+  api-key: ${GEMINI_API_KEY:DUMMY_KEY}
 
 ai:
   request-timeout: ${AI_REQUEST_TIMEOUT:3s}
