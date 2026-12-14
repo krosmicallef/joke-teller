@@ -20,11 +20,11 @@ public class SubscriberService {
     private static final int CODE_BOUND = 1_000_000;
 
     private final SubscriberRepository subscriberRepository;
-    private final MockEmailSender mockEmailSender;
+    private final EmailSenderService emailSenderService;
 
-    public SubscriberService(SubscriberRepository subscriberRepository, MockEmailSender mockEmailSender) {
+    public SubscriberService(SubscriberRepository subscriberRepository, EmailSenderService emailSenderService) {
         this.subscriberRepository = subscriberRepository;
-        this.mockEmailSender = mockEmailSender;
+        this.emailSenderService = emailSenderService;
     }
 
     @Transactional
@@ -46,7 +46,7 @@ public class SubscriberService {
             }
             throw exception;
         }
-        mockEmailSender.sendVerificationCode(normalizedEmail, code);
+        emailSenderService.sendVerificationCode(normalizedEmail, code);
         return true;
     }
 
